@@ -1,17 +1,24 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title>Guichê do Atendente</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Número do Guichê</ion-label>
+    <ion-input type="number" [(ngModel)]="guicheNumero"></ion-input>
+  </ion-item>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <div class="ion-margin-top ion-text-center" style="border: 2px dashed #ccc; padding: 20px;">
+    <h3>Atendimento Atual</h3>
+    <h1 *ngIf="senhaAtual" style="font-size: 3em; color: var(--ion-color-tertiary);">
+      {{ senhaAtual.id }}
+    </h1>
+    <p *ngIf="!senhaAtual">Aguardando chamada...</p>
+  </div>
+
+  <ion-button expand="block" color="tertiary" class="ion-margin-top" (click)="chamarProximo()">
+    CHAMAR PRÓXIMO
+  </ion-button>
 </ion-content>

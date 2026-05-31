@@ -1,17 +1,43 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Totem de Autoatendimento</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+  
+  <div class="welcome-section">
+    <h2>Bem-vindo ao Laboratório</h2>
+    <p>Selecione o tipo de atendimento desejado:</p>
+  </div>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div class="button-container ion-margin-top">
+    <ion-button expand="block" color="danger" size="large" (click)="solicitarSenha('SP')">
+      <ion-icon slot="start" name="star"></ion-icon>
+      ATENDIMENTO PRIORITÁRIO (SP)
+    </ion-button>
+
+    <ion-button expand="block" color="primary" size="large" (click)="solicitarSenha('SG')">
+      <ion-icon slot="start" name="people"></ion-icon>
+      ATENDIMENTO GERAL (SG)
+    </ion-button>
+
+    <ion-button expand="block" color="success" size="large" (click)="solicitarSenha('SE')">
+      <ion-icon slot="start" name="document-text"></ion-icon>
+      RETIRADA DE EXAMES (SE)
+    </ion-button>
+  </div>
+
+  <ion-card *ngIf="ultimaSenhaEmitida" class="ion-margin-top ticket-card">
+    <ion-card-header>
+      <ion-card-title>Sua Senha</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <h1 class="senha-id">{{ ultimaSenhaEmitida.id }}</h1>
+      <p>Data: {{ ultimaSenhaEmitida.dataEmissao | date:'dd/MM/yyyy' }}</p>
+      <p>Hora: {{ ultimaSenhaEmitida.dataEmissao | date:'HH:mm:ss' }}</p>
+      <ion-note color="medium">Aguarde ser chamado no painel.</ion-note>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>

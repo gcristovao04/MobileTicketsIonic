@@ -1,17 +1,24 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Painel de Atendimento</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding ion-text-center">
+  <ion-text color="medium">
+    <p>Últimas 5 senhas chamadas</p>
+  </ion-text>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-list lines="none">
+    <ion-item *ngFor="let ticket of ticketService.getUltimasChamadas(); let first = first" 
+              [style.opacity]="first ? '1' : '0.6'">
+      <ion-label>
+        <h1 [style.font-size]="first ? '3em' : '1.5em'" [style.font-weight]="'bold'">
+          {{ ticket.id }}
+        </h1>
+        <p>GUICHÊ {{ ticket.guiche }}</p>
+        <ion-badge color="tertiary">{{ ticket.tipo }}</ion-badge>
+      </ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>

@@ -1,0 +1,23 @@
+.button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.ticket-card {
+  border: 2px solid var(--ion-color-primary);
+  background: #f9f9f9;
+  
+  .senha-id {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--ion-color-dark);
+    margin: 10px 0;
+  }
+}
+
+.welcome-section {
+  margin-bottom: 20px;
+  h2 { font-weight: bold; }
+}
